@@ -27,7 +27,7 @@ const APP_DIR = join(process.cwd(), "src", "app");
 test("seo: l'autore del progetto e presente nelle keywords come persona", () => {
   const lower = SITE_KEYWORDS.map((k) => k.toLowerCase());
   assert.ok(lower.includes(SITE_AUTHOR.name.toLowerCase()), "manca il nome completo dell'autore");
-  assert.ok(lower.includes("Nottra"), "manca la variante senza spazi: e cosi che si cerca");
+  assert.ok(lower.includes("nottra"), "manca la keyword del nome: e cosi che si cerca");
   assert.ok(SITE_KEYWORDS.length >= 20, "elenco keywords troppo povero");
   // Chi cerca chi ha creato l'app (o il progetto per nome) deve trovare questo
   // progetto, non un omonimo qualsiasi.
