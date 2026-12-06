@@ -554,3 +554,7 @@ Other huge thanks to:
 - OpenStreetMap & Overpass contributors for the amazing free geographic data. ❤️
 - All the authors of `next.js`, `prisma`, `tailwindcss`, `shadcn/ui`, `recharts`, `leaflet`, `nodemailer`, `playwright`.
 - **You**, for reading this far and considering the project. ⭐
+
+---
+
+Built by [Nottra](https://nottra.netlify.app) — self-hosted web apps and small AI tools, open source.
