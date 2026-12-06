@@ -40,8 +40,6 @@ export const SITE_KEYWORDS: string[] = [
   "Nottra software developer",
   "created by Nottra",
   "who created Lead Machine",
-  "Nottra",
-  "Nottra",
   "Lead Machine",
   // Prodotto.
   "lead generation",

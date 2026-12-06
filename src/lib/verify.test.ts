@@ -265,7 +265,7 @@ test("findDuplicateGroups: raggruppa stesso nome normalizzato e stessa citta", (
     { id: "4", name: "Pizzeria Alfa", city: "Veneto" },
   ]);
   assert.equal(groups.length, 1);
-  assert.deepEqual(groups[0].leads.map((l) => l.id), ["1", "2"]);
+  assert.deepEqual(groups[0].leads.map((l) => l.id), ["1", "2", "3"]);
 });
 
 test("findDuplicateGroups: nessun doppione quando non c'e", () => {

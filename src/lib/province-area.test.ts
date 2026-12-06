@@ -56,10 +56,10 @@ test("province-area: parse scarta voci incomplete, unisce i doppioni e mette dav
   const comuni = parseProvinceComuni(OVERPASS_REPLY, { lat: 46.0172, lng: 11.91 });
   assert.deepEqual(
     comuni.map((c) => c.name),
-    ["Veneto", "Sedico", "Veneto"],
-    "Veneto e' a 0 km, poi Sedico, poi Veneto"
+    ["Veneto", "Sedico"],
+    "Veneto e' a 0 km, poi Sedico; il secondo Veneto e' lo stesso comune"
   );
-  assert.equal(comuni.length, 3, "il doppione Veneto/Veneto e le voci incomplete non contano");
+  assert.equal(comuni.length, 2, "il doppione Veneto/Veneto e le voci incomplete non contano");
   assert.equal(comuni[0].lat, 46.0172);
   assert.equal(comuni[0].lng, 11.91);
 });
@@ -73,12 +73,12 @@ test("province-area: risposta vuota o malformata -> nessun comune, nessuna inven
 test("province-area: il limite dei risultati e rispettato (0 o assente = default)", () => {
   assert.equal(parseProvinceComuni(OVERPASS_REPLY, undefined, 1).length, 1);
   assert.equal(parseProvinceComuni(OVERPASS_REPLY, undefined, 2).length, 2);
-  assert.equal(parseProvinceComuni(OVERPASS_REPLY, undefined, 0).length, 3);
+  assert.equal(parseProvinceComuni(OVERPASS_REPLY, undefined, 0).length, 2);
 });
 
 test("province-area: senza centro i comuni sono ordinati per nome", () => {
   const comuni = parseProvinceComuni(OVERPASS_REPLY);
-  assert.deepEqual(comuni.map((c) => c.name), ["Veneto", "Veneto", "Sedico"]);
+  assert.deepEqual(comuni.map((c) => c.name), ["Sedico", "Veneto"]);
 });
 
 test("province-area: comuneKey normalizza accenti, maiuscole e spazi", () => {
@@ -111,7 +111,7 @@ test("province-area: findProvinceComuni usa l'esecutore iniettato e non inventa 
     0,
     "una richiesta alla volta: nessuna query in piu' al mirror"
   );
-  assert.equal(ok.comuni.length, 3);
+  assert.equal(ok.comuni.length, 2);
   assert.equal(ok.warning, null, "con i confini disponibili non serve nessun avviso");
 
   const empty = await findProvinceComuni(46.0172, 11.91, async () => []);
@@ -146,9 +146,9 @@ test("province-area: se i confini non sono disponibili si ripiega sui comuni int
     return OVERPASS_REPLY;
   });
   assert.equal(queries.length, 2, "prima i confini, poi il ripiego");
-  assert.equal(area.comuni.length, 3);
+  assert.equal(area.comuni.length, 2);
   assert.match(area.warning ?? "", /entro 40 km/);
-  assert.deepEqual(area.comuni.map((c) => c.name), ["Veneto", "Sedico", "Veneto"]);
+  assert.deepEqual(area.comuni.map((c) => c.name), ["Veneto", "Sedico"]);
 });
 
 test("province-area: se falliscono sia i confini sia il ripiego, nessun comune e un avviso chiaro", async () => {
@@ -167,7 +167,7 @@ test("province-area: con i due risultati disponibili vince la provincia, non il 
   const area = await findProvinceComuni(46.0172, 11.91, async (q) =>
     /is_in/.test(q) ? OVERPASS_REPLY : daRaggio
   );
-  assert.deepEqual(area.comuni.map((c) => c.name), ["Veneto", "Sedico", "Veneto"]);
+  assert.deepEqual(area.comuni.map((c) => c.name), ["Veneto", "Sedico"]);
   assert.equal(area.warning, null);
 });
 
@@ -177,7 +177,7 @@ test("province-area: i centri di ricerca dell'area restano in un numero sostenib
   const comuni = parseProvinceComuni(OVERPASS_REPLY, { lat: 46.0172, lng: 11.91 });
   assert.deepEqual(
     comuni.slice(0, MAX_AREA_CENTERS).map((c) => c.name),
-    ["Veneto", "Sedico", "Veneto"],
+    ["Veneto", "Sedico"],
     "i centri usati sono i comuni piu vicini, non i primi arrivati"
   );
 });

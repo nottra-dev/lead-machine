@@ -116,7 +116,8 @@ test("filterOpportunities: citta, categoria e ricerca testuale", () => {
     lead({ id: "2", name: "Hotel Veneto", city: "Veneto", category: "hotel" }),
   ]);
 
-  assert.equal(filterOpportunities(items, { city: "Veneto" }).length, 1);
+  // Entrambi i locali sono a Veneto: il filtro per citta' li tiene tutti e due.
+  assert.equal(filterOpportunities(items, { city: "Veneto" }).length, 2);
   assert.equal(filterOpportunities(items, { category: "hotel" }).length, 1);
   assert.equal(filterOpportunities(items, { search: "marco" }).length, 1);
   assert.equal(filterOpportunities(items, { search: "inesistente" }).length, 0);

@@ -136,7 +136,9 @@ export function parseProvinceComuni(
   limit: number = MAX_PROVINCE_COMUNI
 ): ProvinceComune[] {
   if (!Array.isArray(elements)) return [];
-  const seen = new Set<string>();
+  // Lo stesso comune puo' comparire piu' volte (nodo e way, o mirror che
+  // ripetono): si tiene la voce piu' vicina al centro, non la prima arrivata.
+  const index = new Map<string, number>();
   const out: ProvinceComune[] = [];
 
   for (const raw of elements) {
@@ -151,9 +153,15 @@ export function parseProvinceComuni(
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
 
     const key = comuneKey(name);
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push({ name, lat, lng });
+    if (!key) continue;
+    const found = index.get(key);
+    const candidate = { name, lat, lng };
+    if (found === undefined) {
+      index.set(key, out.length);
+      out.push(candidate);
+    } else if (center && distanceKm(center, candidate) < distanceKm(center, out[found])) {
+      out[found] = candidate;
+    }
   }
 
   if (center) {

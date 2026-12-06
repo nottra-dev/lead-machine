@@ -12,7 +12,7 @@ test("parseGeocodeResults: primo risultato valido -> coordinate e nome", () => {
   assert.ok(point);
   assert.equal(point.lat, 46.0172);
   assert.equal(point.lng, 11.9069);
-  assert.equal(point.displayName, "Veneto, Veneto, Veneto, Italia");
+  assert.equal(point.displayName, "Veneto, Italia");
 });
 
 test("parseGeocodeResults: lista vuota o non lista -> null", () => {
@@ -73,7 +73,7 @@ test("parsePhotonResults: primo risultato valido -> coordinate invertite e provi
   assert.equal(point.lat, 46.0172);
   assert.equal(point.lng, 11.9069);
   assert.equal(point.areaLabel, "Veneto");
-  assert.equal(point.displayName, "Veneto, Veneto, Veneto, Italia");
+  assert.equal(point.displayName, "Veneto, Italia");
 });
 
 test("parsePhotonResults: il nome ripetuto (comune = citta) non viene duplicato", () => {

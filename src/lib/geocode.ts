@@ -43,7 +43,10 @@ export function parseGeocodeResults(data: unknown): GeoPoint | null {
   const lat = Number(first?.lat);
   const lng = Number(first?.lon);
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-  const displayName = typeof first?.display_name === "string" ? first.display_name : "";
+  // Nominatim ripete il nome dell'area quando citta', provincia e regione
+  // coincidono ("Veneto, Veneto, Veneto, Italia"): si tiene una sola volta.
+  const rawName = typeof first?.display_name === "string" ? first.display_name : "";
+  const displayName = [...new Set(rawName.split(",").map((p) => p.trim()).filter(Boolean))].join(", ");
   // Con `addressdetails=1` Nominatim restituisce l'indirizzo strutturato: il
   // `county` e' la provincia (es. Veneto -> "Veneto"). Serve perche' il nome
   // esteso non contiene sempre "Provincia di".
