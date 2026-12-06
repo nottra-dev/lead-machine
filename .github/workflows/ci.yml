@@ -25,8 +25,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Audit dipendenze (critical/high)
-        run: npm audit --omit=dev --audit-level=high
       - run: npx prisma generate
       - name: "QA: test unitari, typecheck, lint, i18n e allineamento D1/Prisma"
         # `npm run qa` include `check:schema`, lo stesso comando che si lancia
@@ -35,6 +33,10 @@ jobs:
         # online nasce dalle migrazioni, quello locale da `prisma db push`: se
         # divergono le API si rompono solo dopo il deploy.
         run: npm run qa
+      # L'audit va dopo i test: quando stava prima, un avviso npm faceva
+      # fallire il job e i rossi dei test non venivano mai eseguiti né visti.
+      - name: Audit dipendenze (critical/high)
+        run: npm audit --omit=dev --audit-level=high
       - name: Build di produzione
         run: npm run build
       - name: Database per auth smoke
