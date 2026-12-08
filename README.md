@@ -15,9 +15,9 @@
 [![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000?logo=shadcnui&logoColor=fff)](#)
 [![Prisma + SQLite](https://img.shields.io/badge/Prisma-SQLite-2d3748?logo=prisma)](#)
 [![i18n — 7 languages](https://img.shields.io/badge/i18n-7_langs-7c3aed)](#)
-[![License: MIT](https://img.shields.io/github/license/Nottra/lead-machine?color=0969da)](./LICENSE)
+[![License: MIT](https://img.shields.io/github/license/nottra-dev/lead-machine?color=0969da)](./LICENSE)
 [![CodeQL](https://github.com/nottra-dev/lead-machine/actions/workflows/codeql.yml/badge.svg)](https://github.com/nottra-dev/lead-machine/actions/workflows/codeql.yml)
-[![Release](https://img.shields.io/github/v/release/Nottra/lead-machine?color=2dd4bf)](https://github.com/nottra-dev/lead-machine/releases)
+[![Release](https://img.shields.io/github/v/release/nottra-dev/lead-machine?color=2dd4bf)](https://github.com/nottra-dev/lead-machine/releases)
 
 ---
 **👨‍💻 Created by Nottra**
@@ -557,4 +557,4 @@ Other huge thanks to:
 
 ---
 
-Built by [Nottra](https://nottra.netlify.app) — self-hosted web apps and small AI tools, open source.
+Built by [Nottra](https://nottra-portfolio.vercel.app) — self-hosted web apps and small AI tools, open source.
