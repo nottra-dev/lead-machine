@@ -410,6 +410,8 @@ For **localhost use**, nothing beyond the Quick Start above is needed.
 
 **Gratis per sempre, senza carta:** [docs/CLOUDFLARE-FREE.md](./docs/CLOUDFLARE-FREE.md) spiega come pubblicare Lead Machine su **Cloudflare Workers + D1**, con HTTPS automatico e URL `workers.dev`. Non serve un VPS e non c'è un processo da supervisionare.
 
+Guida unica ai tre percorsi (Cloudflare, Docker, VPS) e alla checklist prima del deploy: [docs/deploy.md](./docs/deploy.md).
+
 Se preferisci un host Docker (VPS, Coolify, ecc.), [DEPLOY.md](./DEPLOY.md) copre anche:
 
 - **Docker Compose + Caddy** con HTTPS automatico e volume SQLite persistente: [deploy/README.md](./deploy/README.md).

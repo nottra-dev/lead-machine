@@ -17,7 +17,7 @@ Find nearby businesses on OpenStreetMap, score them 0–100, verify their contac
 **Topics**: `Open Source` · `CRM` · `Lead Generation` · `Productivity` · `SaaS`
 
 **Links**
-- Sito / demo live: `https://website-mocha-one-59.vercel.app` (o dominio custom quando collegato)
+- Sito / demo live: `https://leadmachine-nottra.vercel.app` (il vecchio `website-mocha-one-59.vercel.app` risponde 503)
 - GitHub: `https://github.com/nottra-dev/lead-machine`
 
 ## Galleria (5 asset, in ordine)

@@ -46,7 +46,7 @@
 | Progetto | `website` (`prj_l2bdCdfK0rgIy2aNvnSvMqcRO2D3`) — sito marketing |
 | Deployment | 4, tutti **READY** — nessun errore di build in produzione/preview |
 | Produzione | ⚠️ **Fermo al commit `61bb624` (05/08/2026)**: 4 commit indietro rispetto a `main` → rifare il deploy |
-| Dominio | ⚠️ Solo `website-mocha-one-59.vercel.app` — **nessun dominio personalizzato collegato**, mentre sitemap/canonical puntano a `https://leadmachine.dev` → SEO inceppata |
+| Dominio | ⚠️ Solo `website-mocha-one-59.vercel.app` (dal 2026 il sito marketing è su `https://leadmachine-nottra.vercel.app`; il vecchio host risponde 503) — **nessun dominio personalizzato collegato**, mentre sitemap/canonical puntano a `https://leadmachine.dev` → SEO inceppata |
 | App core (`src/`) | Non su Vercel: coerente con SQLite ephemeral (vedi DEPLOY.md) — prodotto self-host |
 | Note build | Build verificata localmente: OK; cache Overpass lato server già gestita (`/api/overpass`) |
 
